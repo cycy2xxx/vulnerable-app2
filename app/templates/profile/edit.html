@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}プロフィール編集 - VulnCorp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4><i class="bi bi-pencil"></i> プロフィール編集 — {{ profile_user.username }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label">氏名</label>
+                        <input type="text" class="form-control" id="full_name" name="full_name" value="{{ profile_user.full_name or '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">メールアドレス</label>
+                        <input type="email" class="form-control" id="email" name="email" value="{{ profile_user.email or '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">電話番号</label>
+                        <input type="text" class="form-control" id="phone" name="phone" value="{{ profile_user.phone or '' }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="department" class="form-label">部署</label>
+                        <input type="text" class="form-control" id="department" name="department" value="{{ profile_user.department or '' }}">
+                    </div>
+                    <hr>
+                    <h5>表示設定</h5>
+                    <div class="mb-3">
+                        <label for="theme" class="form-label">テーマ</label>
+                        <select class="form-select" id="theme" name="theme">
+                            <option value="light" {{ 'selected' if preferences.get('theme') == 'light' }}>ライト</option>
+                            <option value="dark" {{ 'selected' if preferences.get('theme') == 'dark' }}>ダーク</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="language" class="form-label">言語</label>
+                        <select class="form-select" id="language" name="language">
+                            <option value="ja" {{ 'selected' if preferences.get('language') == 'ja' }}>日本語</option>
+                            <option value="en" {{ 'selected' if preferences.get('language') == 'en' }}>English</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="notifications" class="form-label">通知</label>
+                        <select class="form-select" id="notifications" name="notifications">
+                            <option value="on" {{ 'selected' if preferences.get('notifications') == 'on' }}>オン</option>
+                            <option value="off" {{ 'selected' if preferences.get('notifications') == 'off' }}>オフ</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <a href="{{ url_for('profile.view', user_id=profile_user.id) }}" class="btn btn-secondary">キャンセル</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

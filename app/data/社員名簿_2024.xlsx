@@ -1,0 +1,5 @@
+社員名簿（ダミーデータ）
+ID, 氏名, 部署, メールアドレス, 電話番号
+1, 管理者, IT部, admin@vulncorp.local, 03-1234-5678
+2, 田中太郎, 営業部, tanaka@vulncorp.local, 03-2345-6789
+3, 鈴木花子, 人事部, suzuki@vulncorp.local, 03-3456-7890

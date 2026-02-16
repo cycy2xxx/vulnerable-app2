@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}500 Internal Server Error - VulnCorp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 text-center">
+        <h1 class="display-1 text-danger">500</h1>
+        <h3>内部サーバーエラー</h3>
+        <p class="text-muted">予期しないエラーが発生しました。</p>
+
+        {# VULN: A05/A10 - エラー詳細を画面に表示 #}
+        {% if error %}
+        <div class="alert alert-danger text-start">
+            <strong>エラー詳細:</strong><br>
+            <code>{{ error }}</code><br>
+            <small>Path: {{ path }}</small>
+        </div>
+        {% endif %}
+
+        <a href="{{ url_for('index') }}" class="btn btn-primary"><i class="bi bi-house"></i> ホームに戻る</a>
+    </div>
+</div>
+{% endblock %}

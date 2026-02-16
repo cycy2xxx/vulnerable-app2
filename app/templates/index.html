@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}ダッシュボード - VulnCorp{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="bi bi-speedometer2"></i> ダッシュボード</h2>
+        <hr>
+    </div>
+</div>
+
+{% if user %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <i class="bi bi-person-check"></i> <strong>{{ user.full_name or user.username }}</strong> さん、こんにちは！（{{ user.department or '未所属' }}）
+        </div>
+    </div>
+</div>
+{% else %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="alert alert-warning">
+            <i class="bi bi-info-circle"></i> ログインしていません。<a href="{{ url_for('auth.login') }}">ログイン</a>してください。
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- クイックアクセス -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-primary">
+            <div class="card-body text-center">
+                <i class="bi bi-chat-square-text display-4 text-primary"></i>
+                <h5 class="card-title mt-2">掲示板</h5>
+                <p class="card-text">社内のお知らせや連絡事項を確認できます。</p>
+                <a href="{{ url_for('board.list_posts') }}" class="btn btn-primary">掲示板を見る</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-success">
+            <div class="card-body text-center">
+                <i class="bi bi-people display-4 text-success"></i>
+                <h5 class="card-title mt-2">社員名簿</h5>
+                <p class="card-text">社員のプロフィールや連絡先を確認できます。</p>
+                <a href="{{ url_for('profile.list_profiles') }}" class="btn btn-success">社員名簿を見る</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-warning">
+            <div class="card-body text-center">
+                <i class="bi bi-folder display-4 text-warning"></i>
+                <h5 class="card-title mt-2">ファイル共有</h5>
+                <p class="card-text">社内文書のアップロード・ダウンロードができます。</p>
+                <a href="{{ url_for('files.list_files') }}" class="btn btn-warning">ファイル一覧</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-info">
+            <div class="card-body text-center">
+                <i class="bi bi-search display-4 text-info"></i>
+                <h5 class="card-title mt-2">検索</h5>
+                <p class="card-text">掲示板の投稿を検索できます。</p>
+                <a href="{{ url_for('search.search') }}" class="btn btn-info">検索する</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-secondary">
+            <div class="card-body text-center">
+                <i class="bi bi-tools display-4 text-secondary"></i>
+                <h5 class="card-title mt-2">ネットワークツール</h5>
+                <p class="card-text">Ping やDNS Lookup などのツールを利用できます。</p>
+                <a href="{{ url_for('tools.index') }}" class="btn btn-secondary">ツールを使う</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="card h-100 border-danger">
+            <div class="card-body text-center">
+                <i class="bi bi-gear display-4 text-danger"></i>
+                <h5 class="card-title mt-2">管理画面</h5>
+                <p class="card-text">システム管理者向けの設定画面です。</p>
+                <a href="{{ url_for('admin.dashboard') }}" class="btn btn-danger">管理画面</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- お知らせ（最新投稿） -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <i class="bi bi-megaphone"></i> 最新のお知らせ
+            </div>
+            <div class="card-body">
+                <p class="text-muted">掲示板の最新投稿は<a href="{{ url_for('board.list_posts') }}">こちら</a>からご確認ください。</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

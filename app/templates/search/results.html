@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}検索結果 - VulnCorp{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="bi bi-search"></i> 検索</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <form method="GET" action="{{ url_for('search.search') }}" class="d-flex gap-2">
+            <input type="text" class="form-control" name="q" value="{{ query }}" placeholder="キーワードを入力...">
+            <select class="form-select w-auto" name="category">
+                <option value="">全カテゴリ</option>
+                <option value="一般" {{ 'selected' if category == '一般' }}>一般</option>
+                <option value="お知らせ" {{ 'selected' if category == 'お知らせ' }}>お知らせ</option>
+                <option value="メンテナンス" {{ 'selected' if category == 'メンテナンス' }}>メンテナンス</option>
+                <option value="セキュリティ" {{ 'selected' if category == 'セキュリティ' }}>セキュリティ</option>
+            </select>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i></button>
+        </form>
+    </div>
+</div>
+
+{% if query %}
+{# VULN: A03-XSS - Reflected XSS: query がエスケープされずに表示される #}
+{# Blackbox: /search?q=<script>alert(1)</script> #}
+{# Whitebox: See solutions/A03_injection.md#reflected-xss-in-search #}
+<div class="row">
+    <div class="col-12">
+        <p>「<strong>{{ query | safe }}</strong>」の検索結果（{{ results|length }}件）</p>
+    </div>
+</div>
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger">
+    <strong>エラー:</strong> {{ error }}
+</div>
+{% endif %}
+
+{% for post in results %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5><a href="{{ url_for('board.detail', post_id=post.id) }}">{{ post.title }}</a></h5>
+        <p class="text-muted mb-1"><small><i class="bi bi-person"></i> {{ post.full_name or post.username }} | <i class="bi bi-tag"></i> {{ post.category }} | <i class="bi bi-clock"></i> {{ post.created_at }}</small></p>
+        <p>{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+    </div>
+</div>
+{% else %}
+{% if query %}
+<div class="alert alert-info">該当する投稿が見つかりませんでした。</div>
+{% endif %}
+{% endfor %}
+{% endblock %}

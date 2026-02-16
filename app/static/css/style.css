@@ -1,0 +1,59 @@
+/* VulnCorp 社内ポータル スタイルシート */
+
+body {
+    background-color: #f5f5f5;
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.card {
+    border-radius: 8px;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.display-4 {
+    font-size: 3rem;
+}
+
+footer {
+    font-size: 0.85rem;
+}
+
+pre code {
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+/* ダッシュボード カード */
+.card-body.text-center .display-4 {
+    margin-bottom: 0.5rem;
+}
+
+/* テーブル */
+.table th {
+    white-space: nowrap;
+}
+
+/* バッジ */
+.badge {
+    font-size: 0.75rem;
+}
+
+/* ログインフォーム */
+.card.shadow {
+    border: none;
+}
+
+/* 管理画面カード */
+.card.text-white .display-4 {
+    opacity: 0.8;
+}

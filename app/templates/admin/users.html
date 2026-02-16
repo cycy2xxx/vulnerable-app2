@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}ユーザー管理 - VulnCorp{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2><i class="bi bi-people"></i> ユーザー管理</h2>
+        <hr>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th><th>ユーザー名</th><th>氏名</th><th>メール</th><th>部署</th><th>権限</th><th>作成日</th><th>操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.id }}</td>
+                <td><a href="{{ url_for('profile.view', user_id=u.id) }}">{{ u.username }}</a></td>
+                <td>{{ u.full_name or '-' }}</td>
+                <td>{{ u.email or '-' }}</td>
+                <td>{{ u.department or '-' }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.change_role', user_id=u.id) }}" class="d-inline">
+                        <select name="role" class="form-select form-select-sm d-inline w-auto" onchange="this.form.submit()">
+                            <option value="user" {{ 'selected' if u.role == 'user' }}>user</option>
+                            <option value="manager" {{ 'selected' if u.role == 'manager' }}>manager</option>
+                            <option value="admin" {{ 'selected' if u.role == 'admin' }}>admin</option>
+                            <option value="intern" {{ 'selected' if u.role == 'intern' }}>intern</option>
+                        </select>
+                    </form>
+                </td>
+                <td>{{ u.created_at }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.delete_user', user_id=u.id) }}" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('削除しますか？')"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

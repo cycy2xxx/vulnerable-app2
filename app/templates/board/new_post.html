@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}新規投稿 - 掲示板{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="bi bi-pencil-square"></i> 新規投稿</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('board.new_post') }}">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">タイトル</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">カテゴリ</label>
+                        <select class="form-select" id="category" name="category">
+                            <option value="一般">一般</option>
+                            <option value="お知らせ">お知らせ</option>
+                            <option value="メンテナンス">メンテナンス</option>
+                            <option value="セキュリティ">セキュリティ</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="content" class="form-label">本文</label>
+                        <textarea class="form-control" id="content" name="content" rows="10" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">投稿する</button>
+                    <a href="{{ url_for('board.list_posts') }}" class="btn btn-secondary">キャンセル</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}新規登録 - VulnCorp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white text-center">
+                <h4><i class="bi bi-person-plus"></i> 新規ユーザー登録</h4>
+            </div>
+            <div class="card-body">
+                {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+                {% endif %}
+                <form method="POST" action="{{ url_for('auth.register') }}">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">ユーザー名 <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">パスワード <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                        <div class="form-text text-muted">任意のパスワードを設定してください。</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">メールアドレス</label>
+                        <input type="email" class="form-control" id="email" name="email">
+                    </div>
+                    <div class="mb-3">
+                        <label for="full_name" class="form-label">氏名</label>
+                        <input type="text" class="form-control" id="full_name" name="full_name">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">登録</button>
+                </form>
+                <hr>
+                <div class="text-center">
+                    <a href="{{ url_for('auth.login') }}">ログインはこちら</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

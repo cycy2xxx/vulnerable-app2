@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Index of /static/{{ path }} - VulnCorp{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h3>Index of /static/{{ path }}</h3>
+        <hr>
+        <table class="table">
+            <thead><tr><th>Name</th></tr></thead>
+            <tbody>
+                <tr><td><a href="../">..</a></td></tr>
+                {% for f in files %}
+                <tr><td><a href="{{ url_for('custom_static', filename=path + '/' + f) }}">{{ f }}</a></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

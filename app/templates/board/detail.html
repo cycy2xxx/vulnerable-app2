@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - 掲示板{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <!-- 投稿本文 -->
+        <div class="card mb-4">
+            <div class="card-header d-flex justify-content-between">
+                <span><strong>{{ post.title }}</strong></span>
+                <span class="badge bg-info">{{ post.category }}</span>
+            </div>
+            <div class="card-body">
+                {# VULN: A03-XSS - Stored XSS: content が | safe でエスケープされない #}
+                {# Blackbox: <script>alert(document.cookie)</script> を投稿 #}
+                {# Whitebox: See solutions/A03_injection.md#stored-xss-in-board #}
+                <div class="mb-3">{{ post.content | safe }}</div>
+                <hr>
+                <small class="text-muted">
+                    <i class="bi bi-person"></i> {{ post.full_name or post.username }} |
+                    <i class="bi bi-clock"></i> {{ post.created_at }}
+                </small>
+            </div>
+            <div class="card-footer">
+                <a href="{{ url_for('board.list_posts') }}" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-left"></i> 一覧に戻る</a>
+                {% if session.get('user_id') %}
+                <form method="POST" action="{{ url_for('board.delete_post', post_id=post.id) }}" class="d-inline">
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('削除しますか？')"><i class="bi bi-trash"></i> 削除</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- コメント一覧 -->
+        <h5><i class="bi bi-chat-dots"></i> コメント（{{ comments|length }}件）</h5>
+        {% for comment in comments %}
+        <div class="card mb-2">
+            <div class="card-body py-2">
+                {# VULN: A03-XSS - Stored XSS in comments #}
+                <div>{{ comment.content | safe }}</div>
+                <small class="text-muted"><i class="bi bi-person"></i> {{ comment.full_name or comment.username }} | {{ comment.created_at }}</small>
+            </div>
+        </div>
+        {% else %}
+        <p class="text-muted">コメントはまだありません。</p>
+        {% endfor %}
+
+        <!-- コメント投稿フォーム -->
+        {% if session.get('user_id') %}
+        <div class="card mt-3">
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('board.add_comment', post_id=post.id) }}">
+                    <div class="mb-2">
+                        <textarea class="form-control" name="content" rows="3" placeholder="コメントを入力..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-send"></i> コメント投稿</button>
+                </form>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
